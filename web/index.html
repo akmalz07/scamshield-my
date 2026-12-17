@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield MY — DuitNow/FPX Fraud, Mule Detection &amp; Agentic AI Investigator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shield-glow shield-glow-1"></div>
+  <div class="shield-glow shield-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="shield-logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="34" height="34">
+          <path d="M18 3L6 8v9c0 8.2 5.2 14.5 12 16.5 6.8-2 12-8.3 12-16.5V8L18 3z" fill="rgba(244,63,94,0.16)" stroke="#fb7185" stroke-width="2"/>
+          <circle cx="18" cy="16" r="4.2" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+          <path d="M12.5 23c1.6-2.4 3.4-3.4 5.5-3.4s3.9 1 5.5 3.4" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ScamShield MY 🇲🇾</h1>
+        <p class="brand-sub">DuitNow / FPX Fraud Radar, Mule Network Graph, Benford Audit &amp; Agentic AI Investigator</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Fraud analytics modules">
+      <button class="nav-tab active" data-tab="radar" role="tab" aria-selected="true">
+        <span class="tab-dot rose"></span>Mule Radar &amp; Live Scorer
+      </button>
+      <button class="nav-tab" data-tab="benford" role="tab" aria-selected="false">
+        <span class="tab-dot cyan"></span>Benford's Law &amp; ROC ROI
+      </button>
+      <button class="nav-tab" data-tab="agent" role="tab" aria-selected="false">
+        <span class="tab-dot emerald"></span>Agentic AI Investigator
+      </button>
+      <button class="nav-tab" data-tab="sql" role="tab" aria-selected="false">
+        <span class="tab-dot violet"></span>SQL Workbench &amp; BNM Playbook
+      </button>
+    </nav>
+
+    <div class="status-pill">
+      <span class="pulse"></span>
+      <span id="header-freeze-pill">NSRC 997 Ready · 0 Accounts Frozen</span>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <!-- ==================== TAB 1: MULE RADAR & LIVE SCORER ==================== -->
+    <section id="tab-radar" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>DuitNow / FPX Mule Account Radar &amp; Real-Time Transaction Risk Engine</h2>
+          <p>Monitor <strong>180 Malaysian banking transactions</strong> across Maybank, CIMB, Public Bank, RHB &amp; TNG eWallet. Detect high fan-in mule rings, inspect live risk drivers, and trigger instant account freezes.</p>
+        </div>
+        <div class="toolbar-inline">
+          <label class="control-chip">
+            <span>Filter Rail</span>
+            <select id="radar-rail-filter">
+              <option value="ALL" selected>All Payment Rails</option>
+              <option value="DuitNow Transfer">DuitNow Transfer</option>
+              <option value="FPX Online">FPX Online</option>
+              <option value="DuitNow QR">DuitNow QR</option>
+              <option value="TNG eWallet">TNG eWallet</option>
+              <option value="JomPAY">JomPAY</option>
+            </select>
+          </label>
+          <button id="btn-export-fraud-csv" class="btn btn-primary">Download Ledger CSV</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid-5">
+        <div class="card kpi-card">
+          <span class="kpi-label">Transactions Scanned</span>
+          <span class="kpi-value mono cyan-txt" id="kpi-tx-total">180</span>
+          <span class="small muted" id="kpi-tx-sub">Maybank · CIMB · TNG · FPX</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Confirmed Scam Volume</span>
+          <span class="kpi-value mono rose-txt" id="kpi-fraud-rm">RM 285,140</span>
+          <span class="small muted" id="kpi-fraud-cnt">34 high-risk fraud tx</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Suspected Mule Rings</span>
+          <span class="kpi-value mono gold-txt" id="kpi-mule-cnt">5 Rings</span>
+          <span class="small muted">≥ 3 distinct victim senders</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Model ROC-AUC</span>
+          <span class="kpi-value mono emerald-txt" id="kpi-roc-auc">0.9865</span>
+          <span class="small muted" id="kpi-pr-auc">PR-AUC: 0.9592</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Frozen / Blocked RM</span>
+          <span class="kpi-value mono violet-txt" id="kpi-frozen-rm">RM 0</span>
+          <span class="small muted" id="kpi-frozen-sub">Click a mule or ask AI Agent</span>
+        </div>
+      </div>
+
+      <div class="grid-2-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Mule Account Network Graph (Fan-In Victim Clusters)</h3>
+              <span class="muted small">Click any crimson mule hub to inspect or simulate an instant NSRC 997 freeze</span>
+            </div>
+            <button id="btn-freeze-selected" class="btn btn-danger-sm">🔒 Freeze Selected Mule</button>
+          </div>
+          <canvas id="mule-graph-canvas" width="580" height="350" class="full-canvas clickable-canvas"></canvas>
+          <div id="mule-selected-bar" class="selected-banner mono small">
+            Selected: MULE-6615 (Public Bank · Macau Impersonation · RM 110,030 · 7 victim senders)
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Live Real-Time Transaction Risk Scorer (Explainable)</h3>
+              <span class="muted small">Adjust DuitNow/FPX attributes to test instant scoring &amp; feature attribution</span>
+            </div>
+            <span id="live-score-badge" class="badge rose mono">Score: 95 / 100</span>
+          </div>
+
+          <div class="scorer-grid">
+            <label class="slider-field">
+              <div class="slider-label"><span>Amount (RM)</span><strong class="mono cyan-txt" id="sc-amt-val">RM 9,850</strong></div>
+              <input id="sc-amt" type="range" min="50" max="25000" step="50" value="9850" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-label"><span>1-Hr Velocity</span><strong class="mono gold-txt" id="sc-vel-val">6 tx/hr</strong></div>
+              <input id="sc-vel" type="range" min="1" max="10" step="1" value="6" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-label"><span>Receiver Fan-In</span><strong class="mono rose-txt" id="sc-fan-val">7 senders</strong></div>
+              <input id="sc-fan" type="range" min="1" max="10" step="1" value="7" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-label"><span>Beneficiary Age</span><strong class="mono violet-txt" id="sc-age-val">14 days</strong></div>
+              <input id="sc-age" type="range" min="3" max="400" step="1" value="14" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-label"><span>Hour of Day</span><strong class="mono" id="sc-hr-val">02:00</strong></div>
+              <input id="sc-hr" type="range" min="0" max="23" step="1" value="2" />
+            </label>
+            <div class="toggle-pair">
+              <label class="mini-check"><input id="sc-dev" type="checkbox" checked /><span>New Device</span></label>
+              <label class="mini-check"><input id="sc-ip" type="checkbox" checked /><span>VPN / Foreign IP</span></label>
+            </div>
+          </div>
+
+          <div id="live-decision-box" class="decision-box rose-box mono">
+            DECISION: AUTO-BLOCK &amp; NSRC 997 ESCALATION
+          </div>
+          <canvas id="scorer-bar-canvas" width="520" height="165" class="full-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Priority High-Risk Alert Queue (Top Flagged Transactions)</h3>
+          <span class="muted small">Sorted by Risk Score descending · Frozen accounts marked in violet</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table mono">
+            <thead>
+              <tr>
+                <th>TX ID</th>
+                <th>Timestamp</th>
+                <th>Sender</th>
+                <th>Receiver / Mule</th>
+                <th>Bank &amp; Rail</th>
+                <th>Amount (RM)</th>
+                <th>Risk Score</th>
+                <th>Typology</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="alert-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BENFORD'S LAW & ROC/PR THRESHOLD ROI ==================== -->
+    <section id="tab-benford" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Forensic Benford's Law Anomaly Audit &amp; ROC / Precision-Recall Threshold Tuning</h2>
+          <p>Prove AML structuring statistically via <strong>First-Digit Benford Deviation (MAD &amp; $\chi^2$)</strong>, then tune the alert cutoff to maximize <strong>Net RM Saved</strong> against false-positive call-center friction.</p>
+        </div>
+        <div class="toolbar-inline">
+          <button id="btn-apply-opt-th" class="btn btn-primary">⚡ Snap to RM-Optimal Threshold</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="threshold-strip">
+          <label class="slider-field" style="flex:2">
+            <div class="slider-label">
+              <span>Alert Decision Threshold (Risk Score Cutoff)</span>
+              <strong class="mono cyan-txt" id="th-val">56 / 100</strong>
+            </div>
+            <input id="th-slider" type="range" min="15" max="95" step="1" value="56" />
+          </label>
+          <label class="slider-field" style="flex:1">
+            <div class="slider-label">
+              <span>False-Positive Review Cost</span>
+              <strong class="mono gold-txt" id="fp-cost-val">RM 450 / alert</strong>
+            </div>
+            <input id="fp-cost-slider" type="range" min="100" max="1500" step="50" value="450" />
+          </label>
+        </div>
+      </div>
+
+      <div class="kpi-grid-5">
+        <div class="card kpi-card">
+          <span class="kpi-label">Net RM Saved (ROI)</span>
+          <span class="kpi-value mono emerald-txt" id="roi-net-rm">RM 275,690</span>
+          <span class="small muted" id="roi-prevented-sub">Prevented − FP friction</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">RM Fraud Blocked</span>
+          <span class="kpi-value mono cyan-txt" id="roi-blocked-rm">RM 282,340</span>
+          <span class="small muted" id="roi-missed-sub">Missed: RM 2,800</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Precision / Recall</span>
+          <span class="kpi-value mono violet-txt" id="roi-pr-pair">91% / 94%</span>
+          <span class="small muted" id="roi-f1-sub">F1 Score: 92.5%</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Confusion Matrix</span>
+          <span class="kpi-value mono small-kpi" id="roi-cm">TP 32 · FP 3</span>
+          <span class="small muted" id="roi-cm2">FN 2 · TN 143</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Benford Fraud MAD</span>
+          <span class="kpi-value mono rose-txt" id="ben-fraud-mad">0.1007</span>
+          <span class="small muted" id="ben-legit-mad">vs Legit: 0.0020 (Normal)</span>
+        </div>
+      </div>
+
+      <div class="grid-2-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Benford's Law First-Digit Test (Expected vs. Legit vs. Fraud)</h3>
+              <span class="muted small">Fraud spikes sharply at digits 4 &amp; 9 due to RM 4,800–4,999 &amp; RM 9,400–9,999 structuring</span>
+            </div>
+            <span class="badge rose mono" id="ben-chi-badge">Fraud Chi2: 98.3</span>
+          </div>
+          <canvas id="benford-canvas" width="580" height="330" class="full-canvas"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>ROC &amp; Precision-Recall Curves (Live Operating Point)</h3>
+              <span class="muted small">Drag the threshold slider above to move the live operating marker along both curves</span>
+            </div>
+            <span class="badge emerald mono" id="roc-auc-badge">AUC: 0.9865</span>
+          </div>
+          <canvas id="roc-pr-canvas" width="560" height="330" class="full-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: AGENTIC AI FRAUD INVESTIGATOR ==================== -->
+    <section id="tab-agent" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Agentic AI Fraud Investigator (Autonomous Tool-Calling Copilot)</h2>
+          <p>Ask in <strong>English or Bahasa Melayu</strong>. The agent plans an investigation, executes live analytical tools (<code>trace_mule_ring</code>, <code>run_benford_audit</code>, <code>optimize_threshold_roi</code>, <code>generate_bnm_str</code>), shows its transparent reasoning trace, and triggers real defensive actions.</p>
+        </div>
+        <div class="toolbar-inline">
+          <button id="btn-clear-agent" class="btn btn-ghost">Reset Investigation</button>
+        </div>
+      </div>
+
+      <div class="agent-layout">
+        <div class="card agent-chat-card">
+          <div class="card-head">
+            <div>
+              <h3>Autonomous Investigator Workspace</h3>
+              <span class="muted small">100% grounded in live dataset · Executes multi-step tool calls with real actions</span>
+            </div>
+            <span class="badge emerald mono">Tool-Calling Active</span>
+          </div>
+
+          <div class="prompt-chips" id="agent-prompt-chips">
+            <button class="chip-btn" data-prompt="Siasat akaun keldai paling bahaya sekarang">🇲🇾 Siasat akaun keldai paling bahaya</button>
+            <button class="chip-btn" data-prompt="Trace MULE-6615 and check AML structuring">🔍 Trace MULE-6615 (Macau Scam)</button>
+            <button class="chip-btn" data-prompt="Audit Hukum Benford untuk kesan structuring">📊 Audit Hukum Benford</button>
+            <button class="chip-btn" data-prompt="What threshold maximizes Net RM Saved?">🎯 Optimize Threshold ROI</button>
+            <button class="chip-btn" data-prompt="Draf laporan BNM STR untuk sindiket utama">📄 Draft BNM STR Report</button>
+          </div>
+
+          <div id="agent-messages" class="agent-messages"></div>
+
+          <form id="agent-form" class="agent-input-row">
+            <input
+              id="agent-input"
+              type="text"
+              placeholder="Ask e.g. 'Siasat MULE-8841', 'Audit Hukum Benford', 'Optimize RM threshold', 'Draft BNM STR'..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Run Agent ▶</button>
+          </form>
+        </div>
+
+        <aside class="card agent-sidebar">
+          <div class="card-head">
+            <h3>Agent Tool Registry</h3>
+            <span class="badge cyan mono">6 Tools</span>
+          </div>
+          <ul class="tool-list mono small">
+            <li><span class="dot emerald"></span><strong>detect_mule_network()</strong><p class="muted">Clusters ≥3 victim fan-in hubs across banks</p></li>
+            <li><span class="dot rose"></span><strong>trace_mule_ring(acct)</strong><p class="muted">Inspects senders, velocity &amp; account age</p></li>
+            <li><span class="dot gold"></span><strong>check_aml_structuring()</strong><p class="muted">Flags smurfing below RM 5k &amp; RM 10k</p></li>
+            <li><span class="dot cyan"></span><strong>run_benford_audit()</strong><p class="muted">Computes First-Digit MAD &amp; Chi-Square</p></li>
+            <li><span class="dot violet"></span><strong>optimize_threshold_roi()</strong><p class="muted">Sweeps ROC/PR for max Net RM Saved</p></li>
+            <li><span class="dot rose"></span><strong>freeze_and_bnm_str()</strong><p class="muted">Executes live freeze &amp; drafts FIED STR</p></li>
+          </ul>
+
+          <div class="sidebar-divider"></div>
+          <h4>Live Action Log</h4>
+          <div id="agent-action-log" class="action-log mono small">
+            <div class="muted">No defensive actions executed yet. Ask the agent to trace &amp; freeze a mule ring.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SQL WORKBENCH & BNM PLAYBOOK ==================== -->
+    <section id="tab-sql" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>SQL Fraud Analytics Workbench &amp; BNM RMiT / NSRC 997 Playbook</h2>
+          <p>Run 6 production SQLite-verified SQL fraud queries on <code>malaysia_fpx_transactions</code> (<code>GROUP BY HAVING</code>, CTEs, <code>CASE WHEN</code> structuring flags, <code>RANK() OVER</code>) or write custom <code>SELECT</code> queries.</p>
+        </div>
+        <div class="toolbar-inline">
+          <button id="btn-run-fraud-sql" class="btn btn-primary">▶ Run SQL Query</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Pre-Built Banking Fraud SQL Queries (Verified in SQLite3)</h3>
+          <span class="mono small muted">Table: malaysia_fpx_transactions</span>
+        </div>
+        <div class="sql-presets" id="fraud-sql-presets">
+          <button class="sql-pill active" data-q="q1">Q1: Priority High-Risk Alerts (≥70)</button>
+          <button class="sql-pill" data-q="q2">Q2: Mule Account Rings (GROUP BY HAVING)</button>
+          <button class="sql-pill" data-q="q3">Q3: Payment Rail Exposure &amp; Fraud Rate</button>
+          <button class="sql-pill" data-q="q4">Q4: AML Structuring Detector (RM5k/10k)</button>
+          <button class="sql-pill" data-q="q5">Q5: Device Takeover Risk Tiers (CTE)</button>
+          <button class="sql-pill" data-q="q6">Q6: Top 3 Scams per Typology (RANK Window)</button>
+        </div>
+        <textarea id="fraud-sql-editor" class="sql-editor mono" rows="6" spellcheck="false"></textarea>
+        <div class="sql-meta mono small muted" id="fraud-sql-meta">Returned 15 rows</div>
+        <div class="table-scroll" style="margin-top:10px">
+          <table class="data-table mono" id="fraud-sql-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Malaysian Banking Fraud Risk — Executive Takeaways (BNM RMiT / NSRC 997)</h3>
+          <span class="badge violet">Data Analyst STAR Insights</span>
+        </div>
+        <div class="insights-grid">
+          <div class="insight-item">
+            <h4>1. Fan-In Mule Graph Beats Single-Tx Rules</h4>
+            <p>Isolated transactions below RM 10k look benign, but aggregating <code>COUNT(DISTINCT sender_acct) &gt;= 3</code> exposes <strong>5 active mule hubs funneling RM 285k+</strong> into accounts under 30 days old.</p>
+          </div>
+          <div class="insight-item">
+            <h4>2. Benford's Law Proves Smurfing (MAD 0.10 vs 0.002)</h4>
+            <p>Legitimate DuitNow/FPX flows follow Benford's Law cleanly (<code>MAD 0.002</code>), whereas syndicate fraud surges on digits <strong>4 &amp; 9</strong> (<code>Chi2 = 98.3</code>) to dodge RM 5k &amp; RM 10k rules.</p>
+          </div>
+          <div class="insight-item">
+            <h4>3. Cost-Sensitive Thresholding + Agentic Triage</h4>
+            <p>Tuning thresholds against analyst friction cost saves <strong>RM 275k+ net</strong>, while an <strong>Agentic Tool-Calling Investigator</strong> cuts alert-to-NSRC-997 freeze time from hours to seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <span>ScamShield MY &middot; Malaysia DuitNow/FPX Fraud Radar, Benford Audit, ROC/PR ROI &amp; Agentic AI Investigator (Python, SQLite/SQL &amp; Interactive BI).</span>
+    <span class="mono">Run tests: python -m unittest discover -s tests -v</span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
